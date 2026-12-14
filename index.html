@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaspi Demo — Online Bank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo" onclick="showPage('home')">
+        <div class="logo-mark">K</div>
+        Kaspi Demo
+      </div>
+      <nav>
+        <a onclick="showPage('home')" class="active" data-page="home">Home</a>
+        <a onclick="showPage('transfers')" data-page="transfers">Transfers</a>
+        <a onclick="showPage('payments')" data-page="payments">Payments</a>
+        <a onclick="showPage('credits')" data-page="credits">Credits</a>
+        <a onclick="showPage('history')" data-page="history">History</a>
+      </nav>
+      <div class="header-actions" id="authArea">
+        <button class="btn-login" onclick="openAuth('login')">Log in</button>
+        <button class="btn-primary" onclick="openAuth('register')">Open account</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <div class="page active" id="page-home">
+    <div class="container">
+      <div class="hero">
+        <div class="balance-card">
+          <div class="balance-label">Your balance</div>
+          <div class="balance-amount" id="balance">1,250,000 ₸</div>
+          <div class="balance-row">
+            <button class="balance-btn" onclick="showPage('transfers')">Transfer</button>
+            <button class="balance-btn" onclick="showPage('history')">History</button>
+            <button class="balance-btn" onclick="showToast('Top-up is available in the app')">Top up</button>
+          </div>
+        </div>
+        <div class="card-widget">
+          <div class="bank-card">
+            <div class="top">
+              <div style="font-weight:700;letter-spacing:1px">KASPI DEMO</div>
+              <div class="chip"></div>
+            </div>
+            <div class="num">4400 •••• •••• 7777</div>
+            <div class="bottom">
+              <div id="cardHolder">SNOLY 007</div>
+              <div>12/29</div>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button onclick="showToast('Card details copied')">Details</button>
+            <button onclick="showToast('Card blocked')">Block</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <div class="qa" onclick="showPage('transfers')"><div class="qa-icon">💸</div><span>Transfer</span></div>
+        <div class="qa" onclick="showPage('credits')"><div class="qa-icon">🏦</div><span>Credit</span></div>
+        <div class="qa" onclick="showPage('payments')"><div class="qa-icon">🧾</div><span>Payments</span></div>
+        <div class="qa" onclick="showPage('history')"><div class="qa-icon">📋</div><span>History</span></div>
+        <div class="qa" onclick="showToast('10% cashback on everything')"><div class="qa-icon">🎁</div><span>Cashback</span></div>
+      </div>
+
+      <h2 class="section-title">Features</h2>
+      <div class="feature-grid">
+        <div class="feature"><div class="ico">⚡</div><h4>Instant transfers</h4><p>Send money in seconds with no fees.</p></div>
+        <div class="feature"><div class="ico">🎁</div><h4>Up to 10% cashback</h4><p>Bonuses for shopping with partners.</p></div>
+        <div class="feature"><div class="ico">🔐</div><h4>24/7 protection</h4><p>Biometrics and smart antifraud.</p></div>
+        <div class="feature"><div class="ico">📈</div><h4>Investments</h4><p>Stocks and bonds right in the app.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TRANSFERS -->
+  <div class="page" id="page-transfers">
+    <div class="container">
+      <h2 class="section-title">Transfers</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>New transfer</h3>
+          <div class="field">
+            <label>Method</label>
+            <select id="method" onchange="updateMask()">
+              <option value="phone">By phone number</option>
+              <option value="card">To card</option>
+            </select>
+          </div>
+          <div class="field">
+            <label id="recipientLabel">Recipient phone</label>
+            <input type="text" id="recipient" placeholder="(777) 123-45-67" oninput="applyMask(this)">
+          </div>
+          <div class="field"><label>Amount (₸)</label><input type="number" id="amount" placeholder="e.g. 5000" min="1"></div>
+          <button class="btn-full" onclick="sendMoney()">Send money</button>
+        </div>
+        <div class="panel">
+          <h3>Recent operations</h3>
+          <div class="tx-list" id="txList"><div class="empty">No operations yet</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENTS -->
+  <div class="page" id="page-payments">
+    <div class="container">
+      <h2 class="section-title">Payments</h2>
+      <div class="pay-grid">
+        <div class="pay-card" onclick="openPay('Mobile','Phone number','+7 (___) ___-__-__')"><div class="ico">📱</div><h4>Mobile</h4><p>Beeline, MTS, Tele2</p></div>
+        <div class="pay-card" onclick="openPay('Internet','Account number','Internet account')"><div class="ico">🌐</div><h4>Internet</h4><p>Home internet</p></div>
+        <div class="pay-card" onclick="openPay('Utilities','Account number','Housing account')"><div class="ico">🏠</div><h4>Utilities</h4><p>Housing and bills</p></div>
+        <div class="pay-card" onclick="openPay('Fines','Driver license or ID','Driver ID')"><div class="ico">🚔</div><h4>Fines</h4><p>Traffic and taxes</p></div>
+        <div class="pay-card" onclick="openPay('Education','Student ID / Contract','Student ID')"><div class="ico">🎓</div><h4>Education</h4><p>Courses and universities</p></div>
+        <div class="pay-card" onclick="openPay('Games','Steam / PSN account','Steam ID')"><div class="ico">🎮</div><h4>Games</h4><p>Steam, PlayStation</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CREDITS -->
+  <div class="page" id="page-credits">
+    <div class="container">
+      <h2 class="section-title">Credits & Converter</h2>
+      <div class="grid-2">
+        <div class="panel">
+          <h3>Loan calculator</h3>
+          <div class="calc-row"><label>Amount <b id="amtVal">500,000 ₸</b></label><input type="range" id="loanAmt" min="10000" max="5000000" step="10000" value="500000" oninput="calcLoan()"></div>
+          <div class="calc-row"><label>Term <b id="termVal">24 months</b></label><input type="range" id="loanTerm" min="3" max="60" step="1" value="24" oninput="calcLoan()"></div>
+          <div class="calc-row"><label>Rate <b id="rateVal">12%</b></label><input type="range" id="loanRate" min="5" max="25" step="0.5" value="12" oninput="calcLoan()"></div>
+          <div class="calc-result"><small>Monthly payment</small><div class="big" id="monthly">0 ₸</div><small id="totalPay">Total payout: 0 ₸</small></div>
+        </div>
+        <div class="panel">
+          <h3>Currency converter</h3>
+          <div class="conv-row">
+            <div class="field"><label>Amount</label><input type="number" id="convAmt" value="100" min="0" oninput="convert()"></div>
+            <div class="field"><label>From</label><select id="convFrom" onchange="convert()"><option value="KZT">KZT (₸)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="RUB">RUB (₽)</option></select></div>
+            <div class="field"><label>To</label><select id="convTo" onchange="convert()"><option value="USD">USD ($)</option><option value="KZT">KZT (₸)</option><option value="EUR">EUR (€)</option><option value="RUB">RUB (₽)</option></select></div>
+          </div>
+          <div class="conv-result" id="convResult">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HISTORY -->
+  <div class="page" id="page-history">
+    <div class="container">
+      <h2 class="section-title">Transaction history</h2>
+      <div class="panel">
+        <div class="tx-list" id="txListPage"><div class="empty">No operations yet</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>© 2025 Kaspi Demo — portfolio project</div>
+    <div>Built with HTML/CSS/JS</div>
+  </footer>
+
+  <!-- AUTH MODAL -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuth()">×</button>
+      <h3 id="authTitle">Welcome back</h3>
+      <p class="hint" id="authHint">Log in to your account</p>
+      <div class="modal-tabs">
+        <button id="tabLogin" class="active" onclick="switchAuth('login')">Log in</button>
+        <button id="tabRegister" onclick="switchAuth('register')">Register</button>
+      </div>
+      <div class="field" id="nameField" style="display:none">
+        <label>Full name</label>
+        <input type="text" id="authName" placeholder="John Doe">
+      </div>
+      <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input type="password" id="authPass" placeholder="••••••••"></div>
+      <button class="btn-full" id="authSubmit" onclick="submitAuth()">Log in</button>
+    </div>
+  </div>
+
+  <!-- PAYMENT MODAL -->
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closePay()">×</button>
+      <h3 id="payTitle">Payment</h3>
+      <p class="hint" id="payHint">Enter details</p>
+      <div class="field">
+        <label id="payTargetLabel">Account / Phone</label>
+        <input type="text" id="payTarget" placeholder="Enter account or phone">
+      </div>
+      <div class="field">
+        <label>Amount (₸)</label>
+        <input type="number" id="payAmount" placeholder="e.g. 2000" min="1">
+      </div>
+      <div class="pay-amount-quick">
+        <button onclick="setPayAmount(1000)">1,000</button>
+        <button onclick="setPayAmount(2000)">2,000</button>
+        <button onclick="setPayAmount(5000)">5,000</button>
+      </div>
+      <button class="btn-full" onclick="submitPayment()">Pay</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"><span class="dot"></span><span id="toastText">Done</span></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
